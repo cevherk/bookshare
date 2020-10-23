@@ -1,0 +1,1396 @@
+Started GET "/" for ::1 at 2020-10-24 00:18:50 +0300
+  [1m[35m (2.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (1.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  Rendered welcome/index.html.erb within layouts/application (Duration: 37.0ms | Allocations: 6212)
+[Webpacker] Compiling...
+[Webpacker] Compiled all packs in /mnt/c/Users/HP/Desktop/heroku/public/packs
+[Webpacker] /home/cevher/.rbenv/versions/2.7.1/bin/ruby: warning: shebang line ending with \r may cause problems
+
+[Webpacker] Hash: 15d1bb7b54cf6326b9ba
+Version: webpack 4.44.2
+Time: 2919ms
+Built at: 10/24/2020 12:18:59 AM
+                                     Asset       Size       Chunks                         Chunk Names
+    js/application-9afcbb5693aa87623e69.js    124 KiB  application  [emitted] [immutable]  application
+js/application-9afcbb5693aa87623e69.js.map    139 KiB  application  [emitted] [dev]        application
+                             manifest.json  364 bytes               [emitted]              
+Entrypoint application = js/application-9afcbb5693aa87623e69.js js/application-9afcbb5693aa87623e69.js.map
+[./app/javascript/channels sync recursive _channel\.js$] ./app/javascript/channels sync _channel\.js$ 160 bytes {application} [built]
+[./app/javascript/channels/index.js] 211 bytes {application} [built]
+[./app/javascript/packs/application.js] 749 bytes {application} [built]
+[./node_modules/webpack/buildin/module.js] (webpack)/buildin/module.js 552 bytes {application} [built]
+    + 3 hidden modules
+
+Completed 200 OK in 9227ms (Views: 9128.9ms | ActiveRecord: 8.0ms | Allocations: 42709)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:21 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (2.7ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 9.5ms | Allocations: 687)
+  Rendered comments/_form.html.erb (Duration: 109.7ms | Allocations: 5734)
+  Rendered books/show.html.erb within layouts/application (Duration: 227.9ms | Allocations: 17580)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 252ms (Views: 239.8ms | ActiveRecord: 6.4ms | Allocations: 23640)
+
+
+Started GET "/d/users/sign_up" for ::1 at 2020-10-24 00:19:23 +0300
+Processing by Devise::RegistrationsController#new as HTML
+  Rendering devise/registrations/new.html.erb within layouts/application
+  Rendered devise/shared/_error_messages.html.erb (Duration: 0.7ms | Allocations: 203)
+  Rendered devise/shared/_links.html.erb (Duration: 0.9ms | Allocations: 510)
+  Rendered devise/registrations/new.html.erb within layouts/application (Duration: 24.3ms | Allocations: 2668)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 68ms (Views: 45.1ms | ActiveRecord: 3.6ms | Allocations: 13953)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:27 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"IWclSaOiEQbYlPdwwQaF34r2+L2bMIV5L/MHmbs2gFNEG/Jh+VHG1/WUoxXkeDD6Tk0rvgxNAYCwHZQWHPsfow==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 13ms (ActiveRecord: 0.5ms | Allocations: 2813)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:27 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.3ms | Allocations: 122)
+  Rendered comments/_form.html.erb (Duration: 1.5ms | Allocations: 789)
+  Rendered books/show.html.erb within layouts/application (Duration: 12.0ms | Allocations: 1927)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 30ms (Views: 26.8ms | ActiveRecord: 0.9ms | Allocations: 7172)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:29 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"WyS3HIY0BUSSnfZ4nHwK3yg8X0BnngYcs4/JOZsnCMVSiHBiLFw375e65idunb5D1MyorPwnT1sS0tOeZdXXwA==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 6ms (ActiveRecord: 0.6ms | Allocations: 2582)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:29 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.3ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 1.4ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 12.2ms | Allocations: 1915)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 32ms (Views: 29.0ms | ActiveRecord: 0.9ms | Allocations: 7145)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:29 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"JmfDEAekwKt7Ubm3XdiiLr+WNrK42fljcWF4MWe+tLcvywRurczyAH52qeivORayQ2bBXiNgsCTQPGKWmUxrsg==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 5ms (ActiveRecord: 0.4ms | Allocations: 2555)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:29 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.3ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 1.3ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 13.7ms | Allocations: 1914)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 43ms (Views: 28.2ms | ActiveRecord: 0.9ms | Allocations: 7146)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:30 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"xZH7Ub607medzjnM7YAcQS9O8nzjhSTpfxCjHUtUuYfMPTwvFNzczJjpKZMfYajd074FkHg8ba7eTbm6taZmgg==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 7ms (ActiveRecord: 0.5ms | Allocations: 2557)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:30 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.3ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 1.3ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 11.3ms | Allocations: 1914)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 33ms (Views: 28.7ms | ActiveRecord: 0.8ms | Allocations: 7145)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:30 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"ARwj4QDocPulELsCNQgtgdSxPAN32n2AGBr6cKsbN6MIsOSfqoBCUKA3q13H6ZkdKEHL7+xjNMe5R+DXVenopg==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 5ms (ActiveRecord: 0.4ms | Allocations: 2578)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:30 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.3ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 2.2ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 12.1ms | Allocations: 1915)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 31ms (Views: 27.6ms | ActiveRecord: 0.8ms | Allocations: 7142)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:31 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"j5rtXfAQ/ai1o23bEePN52Tro5jtyMr2ZIa+9XcreZmGNiojWnjPA7CEfYTjAnl7mBtUdHZxg7HF26RSidmmnA==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 6ms (ActiveRecord: 0.4ms | Allocations: 2555)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:31 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.3ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.3ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 1.5ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 13.1ms | Allocations: 1914)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 40ms (Views: 36.9ms | ActiveRecord: 0.7ms | Allocations: 7158)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:31 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"BKyfQ6vVMhepcR3b6oPTIrSfE2VyrFj0KCP4aGDvKKkNAFg9Ab0AvKxWDYQYYme+SG/kiekVEbOJfuLPnh33rA==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 39ms (ActiveRecord: 0.4ms | Allocations: 2556)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:31 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.3ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 1.6ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 6.1ms | Allocations: 1914)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 30ms (Views: 27.0ms | ActiveRecord: 0.7ms | Allocations: 7164)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:32 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"ddPIvVA3N2uCMhQ6vBH2jLnh4ABK0aoB0nkeVnTNO6h8fw/D+l8FwIcVBGVO8EIQRREX7NFo40ZzJATxij/krQ==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 5ms (ActiveRecord: 0.4ms | Allocations: 2563)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:32 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.4ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 1.3ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 13.3ms | Allocations: 1914)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 31ms (Views: 28.1ms | ActiveRecord: 0.9ms | Allocations: 7159)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:32 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"FieLp6kk+X26G6gCRVOkYEb76MG+r5urT/kBGUFt9Hgfi0zZA0zL1r88uF23shD8ugsfLSUW0uzupBu+v58rfQ==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 6ms (ActiveRecord: 0.4ms | Allocations: 2549)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:32 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.4ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.3ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 1.3ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 14.9ms | Allocations: 1914)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 36ms (Views: 31.3ms | ActiveRecord: 0.7ms | Allocations: 7150)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:33 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"AId0Kmbg/ijrN7yPXsFWN8tg6xY836aK0x3FQx/+qyoJK7NUzIjMg+4QrNCsIOKrN5Ac+qdm781yQN/k4Qx0Lw==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.3ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 5ms (ActiveRecord: 0.3ms | Allocations: 2563)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:33 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.4ms | Allocations: 114)
+  Rendered comments/_form.html.erb (Duration: 4.7ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 10.4ms | Allocations: 1914)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 39ms (Views: 27.2ms | ActiveRecord: 0.7ms | Allocations: 7148)
+
+
+Started GET "/d/users/sign_in" for ::1 at 2020-10-24 00:19:34 +0300
+Processing by Devise::SessionsController#new as HTML
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.4ms | Allocations: 200)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 19.4ms | Allocations: 1869)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 38ms (Views: 37.3ms | ActiveRecord: 0.0ms | Allocations: 7540)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:19:36 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"eE1hTfjM1WY466wQZqPDL09keJX0mBi5f+ZmFKacfHZx4aYzUqTnzT3MvE+UQnezs5SPeW8hUf7eu3yzWG6jcw==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:3:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 6ms (ActiveRecord: 0.4ms | Allocations: 2547)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:19:36 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.4ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.4ms | Allocations: 122)
+  Rendered comments/_form.html.erb (Duration: 1.4ms | Allocations: 789)
+  Rendered books/show.html.erb within layouts/application (Duration: 11.7ms | Allocations: 1927)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 32ms (Views: 26.9ms | ActiveRecord: 0.8ms | Allocations: 7167)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:20:02 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.5ms | Allocations: 221)
+  Rendered comments/_form.html.erb (Duration: 1.6ms | Allocations: 793)
+  Rendered books/show.html.erb within layouts/application (Duration: 17.9ms | Allocations: 7330)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 58ms (Views: 34.2ms | ActiveRecord: 7.9ms | Allocations: 18665)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:20:03 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"gaFEFkN4hrQ7TLFFLKF3NvwZcF5XUPzKGh+wRbmAYvGIDYNo6RC0Hz5roRreQMOqAOmHsszptY27QqriR3K99A==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+Completed 401 Unauthorized in 1ms (ActiveRecord: 0.0ms | Allocations: 392)
+
+
+Started GET "/d/users/sign_in" for ::1 at 2020-10-24 00:20:03 +0300
+Processing by Devise::SessionsController#new as HTML
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.2ms | Allocations: 142)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.2ms | Allocations: 1057)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 36ms (Views: 23.6ms | ActiveRecord: 3.1ms | Allocations: 10955)
+
+
+Started GET "/d/users/sign_in" for ::1 at 2020-10-24 00:20:05 +0300
+Processing by Devise::SessionsController#new as HTML
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.2ms | Allocations: 131)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 2.4ms | Allocations: 1031)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 23ms (Views: 21.1ms | ActiveRecord: 0.0ms | Allocations: 5988)
+
+
+Started POST "/d/users/sign_in" for ::1 at 2020-10-24 00:20:09 +0300
+Processing by Devise::SessionsController#create as HTML
+  Parameters: {"authenticity_token"=>"zyO5XmdCE4v+aE2DetzdjO4LdcdKPtmDj+whTh7099FnI5gDL/7iNU8V6YOZWtJFgaC+gqkmaOEVtGirv7aw7g==", "user"=>{"email"=>"ickabadayi@gmail.com", "password"=>"[FILTERED]", "remember_me"=>"0"}, "commit"=>"Log in"}
+  [1m[36mUser Load (3.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["email", "ickabadayi@gmail.com"], ["LIMIT", 1]]
+Redirected to http://localhost:3000/dashboard
+Completed 302 Found in 389ms (ActiveRecord: 3.4ms | Allocations: 5819)
+
+
+Started GET "/dashboard" for ::1 at 2020-10-24 00:20:09 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 20.5ms | Allocations: 2193)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 61ms (Views: 43.6ms | ActiveRecord: 1.3ms | Allocations: 8756)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:20:12 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.4ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [1 times] (Duration: 0.4ms | Allocations: 122)
+  Rendered comments/_form.html.erb (Duration: 1.5ms | Allocations: 789)
+  Rendered books/show.html.erb within layouts/application (Duration: 12.6ms | Allocations: 1927)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 38ms (Views: 34.3ms | ActiveRecord: 1.3ms | Allocations: 8037)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:20:14 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"10uUeNU/9F8GXHYyO2nozaTqJaqXp4tlDqJ2c8nACr7fqUpex8JA98nRaKIzJrdOwyArOdtANF8N/85s5POkmg==", "comment"=>{"title"=>"sad", "content"=>"asd"}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+  [1m[35m (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[36mComment Create (1.6ms)[0m  [1m[32mINSERT INTO "comments" ("title", "content", "book_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["title", "sad"], ["content", "asd"], ["book_id", 6], ["created_at", "2020-10-23 21:20:14.783134"], ["updated_at", "2020-10-23 21:20:14.783134"]]
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[35m (29.8ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 58ms (ActiveRecord: 32.9ms | Allocations: 5379)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:20:14 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 0.5ms | Allocations: 214)
+  Rendered comments/_form.html.erb (Duration: 1.4ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 7.5ms | Allocations: 2032)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 41ms (Views: 37.3ms | ActiveRecord: 1.4ms | Allocations: 8148)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:20:16 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"5pvunt7xw0WCdHYi90C1/chNu+ZIxD7h7TMFSOqKjPsJJ3p6ImuSmGdZvzu/qel4Qm3l7hCyVNMM8X//gAB3MA==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 14ms (ActiveRecord: 0.9ms | Allocations: 4010)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:20:16 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 0.5ms | Allocations: 214)
+  Rendered comments/_form.html.erb (Duration: 1.4ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 7.9ms | Allocations: 2032)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 48ms (Views: 41.3ms | ActiveRecord: 1.3ms | Allocations: 8138)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:20:17 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"kZkPVXAp50sH7LUDVzqz6O0lYFBDZ1nYktZJmaDURxF+JZuxjLO2luLBfBof0+9tZwU+WBsRM+pzFDMuyl682g==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 11ms (ActiveRecord: 0.8ms | Allocations: 4025)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:20:17 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.4ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 0.5ms | Allocations: 214)
+  Rendered comments/_form.html.erb (Duration: 1.7ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 12.7ms | Allocations: 2032)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 44ms (Views: 40.7ms | ActiveRecord: 1.2ms | Allocations: 8143)
+
+
+Started POST "/books/6/comments" for ::1 at 2020-10-24 00:20:17 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"JFOkV/s0YBv3iTppgexRAAIA81VcQyMuNxuKwF9dWnDL7zCzB64xxhKk83DJBQ2FiCCtXQQ1SRzW2fB3Ndehuw==", "comment"=>{"title"=>"", "content"=>""}, "commit"=>"Create Comment", "book_id"=>"6"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+Redirected to http://localhost:3000/books/6
+Completed 302 Found in 9ms (ActiveRecord: 0.7ms | Allocations: 4028)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:20:17 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 0.8ms | Allocations: 214)
+  Rendered comments/_form.html.erb (Duration: 1.5ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 13.2ms | Allocations: 2032)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 40ms (Views: 36.5ms | ActiveRecord: 1.1ms | Allocations: 8150)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:20:19 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.4ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 0.6ms | Allocations: 214)
+  Rendered comments/_form.html.erb (Duration: 1.4ms | Allocations: 786)
+  Rendered books/show.html.erb within layouts/application (Duration: 13.9ms | Allocations: 2032)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 39ms (Views: 35.5ms | ActiveRecord: 1.3ms | Allocations: 8154)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:22:20 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 28.5ms | Allocations: 10370)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 55ms (Views: 40.5ms | ActiveRecord: 8.4ms | Allocations: 17247)
+
+
+Started DELETE "/d/users/sign_out" for ::1 at 2020-10-24 00:22:22 +0300
+Processing by Devise::SessionsController#destroy as HTML
+  Parameters: {"authenticity_token"=>"T0IZZypBuozdsutIK2TLoZ1CeIXvSG695izfK1Okqpqg/o2D1tvrUTifIlFjjZckF2Imjbc+BI8H7qWcOS5RUQ=="}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+Redirected to http://localhost:3000/
+Completed 302 Found in 27ms (ActiveRecord: 0.4ms | Allocations: 2926)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:22:22 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  Rendered welcome/index.html.erb within layouts/application (Duration: 3.0ms | Allocations: 923)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 24ms (Views: 23.2ms | ActiveRecord: 0.5ms | Allocations: 5614)
+
+
+Started GET "/books" for ::1 at 2020-10-24 00:22:25 +0300
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:22:25 +0300
+Processing by DashboardController#index as HTML
+Completed 500 Internal Server Error in 105ms (ActiveRecord: 0.0ms | Allocations: 47525)
+
+
+  
+NoMethodError (undefined method `redirect' for #<DashboardController:0x00007fffc6b5e6e0>
+Did you mean?  redirect_to):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:22:28 +0300
+Processing by DashboardController#index as HTML
+Completed 500 Internal Server Error in 69ms (ActiveRecord: 0.0ms | Allocations: 47536)
+
+
+  
+NoMethodError (undefined method `redirect' for #<DashboardController:0x00007fffca0b1900>
+Did you mean?  redirect_to):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:22:38 +0300
+Processing by DashboardController#index as HTML
+Completed 500 Internal Server Error in 73ms (ActiveRecord: 0.0ms | Allocations: 48222)
+
+
+  
+NoMethodError (undefined method `redirect' for #<DashboardController:0x00007fffc92b06f8>
+Did you mean?  redirect_to):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/books/6" for ::1 at 2020-10-24 00:22:42 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 0.7ms | Allocations: 324)
+  Rendered comments/_form.html.erb (Duration: 1.7ms | Allocations: 810)
+  Rendered books/show.html.erb within layouts/application (Duration: 19.7ms | Allocations: 7529)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 53ms (Views: 32.5ms | ActiveRecord: 7.6ms | Allocations: 18362)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:22:45 +0300
+Processing by DashboardController#index as HTML
+Completed 500 Internal Server Error in 76ms (ActiveRecord: 0.0ms | Allocations: 47518)
+
+
+  
+NoMethodError (undefined method `redirect' for #<DashboardController:0x00007fffc8283dc0>
+Did you mean?  redirect_to):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:22:52 +0300
+Processing by DashboardController#index as HTML
+  Rendering dashboard/index.html.erb within layouts/application
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 1.1ms | Allocations: 1342)
+Completed 500 Internal Server Error in 6ms (ActiveRecord: 0.0ms | Allocations: 2705)
+
+
+  
+ActionView::Template::Error (undefined method `each' for nil:NilClass):
+     9:     <th></th>
+    10:   </tr>
+    11:  
+    12:   <% @books.each do |book| %>
+    13:     <tr>
+    14:       <td><%= book.title %></td>
+    15:       <td><%= book.author %></td>
+  
+app/views/dashboard/index.html.erb:12
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:23:13 +0300
+Processing by DashboardController#index as HTML
+Completed 500 Internal Server Error in 174ms (ActiveRecord: 0.0ms | Allocations: 92460)
+
+
+  
+NameError (undefined local variable or method `welcome' for #<DashboardController:0x00007fffc9f0ec60>):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:23:27 +0300
+Processing by DashboardController#index as HTML
+Completed 500 Internal Server Error in 4ms (ActiveRecord: 0.0ms | Allocations: 3278)
+
+
+  
+NameError (uninitialized constant DashboardController::Welcome
+Did you mean?  WelcomeHelper):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:23:32 +0300
+Processing by DashboardController#index as HTML
+  Rendering dashboard/index.html.erb within layouts/application
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 0.9ms | Allocations: 1390)
+Completed 500 Internal Server Error in 5ms (ActiveRecord: 0.0ms | Allocations: 2753)
+
+
+  
+ActionView::Template::Error (undefined method `each' for nil:NilClass):
+     9:     <th></th>
+    10:   </tr>
+    11:  
+    12:   <% @books.each do |book| %>
+    13:     <tr>
+    14:       <td><%= book.title %></td>
+    15:       <td><%= book.author %></td>
+  
+app/views/dashboard/index.html.erb:12
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:24:13 +0300
+Processing by DashboardController#index as HTML
+Redirected to 
+Completed 500 Internal Server Error in 3ms (ActiveRecord: 0.0ms | Allocations: 1373)
+
+
+  
+ActionController::ActionControllerError (Cannot redirect to nil!):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:24:20 +0300
+Processing by DashboardController#index as HTML
+Redirected to 
+Completed 500 Internal Server Error in 4ms (ActiveRecord: 0.0ms | Allocations: 1422)
+
+
+  
+ActionController::ActionControllerError (Cannot redirect to nil!):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:24:27 +0300
+Processing by DashboardController#index as HTML
+Completed 500 Internal Server Error in 5ms (ActiveRecord: 0.0ms | Allocations: 3325)
+
+
+  
+NameError (uninitialized constant DashboardController::Welcome
+Did you mean?  WelcomeHelper):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:24:40 +0300
+Processing by DashboardController#index as HTML
+Redirected to http://www.rubyonrails.org
+Completed 302 Found in 3ms (ActiveRecord: 0.0ms | Allocations: 1040)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:24:43 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  Rendered welcome/index.html.erb within layouts/application (Duration: 17.7ms | Allocations: 4772)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 47ms (Views: 35.7ms | ActiveRecord: 5.2ms | Allocations: 11127)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:24:55 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  Rendered welcome/index.html.erb within layouts/application (Duration: 26.9ms | Allocations: 4748)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 55ms (Views: 41.7ms | ActiveRecord: 5.6ms | Allocations: 11679)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:00 +0300
+Processing by DashboardController#index as HTML
+Redirected to //
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms | Allocations: 348)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:01 +0300
+Processing by DashboardController#index as HTML
+Redirected to //
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms | Allocations: 335)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:06 +0300
+Processing by DashboardController#index as HTML
+Redirected to //
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms | Allocations: 347)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:09 +0300
+Processing by DashboardController#index as HTML
+Redirected to http://localhost:3000..//
+Completed 302 Found in 3ms (ActiveRecord: 0.0ms | Allocations: 1037)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:11 +0300
+Processing by DashboardController#index as HTML
+Redirected to http://localhost:3000..//
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms | Allocations: 352)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:12 +0300
+Processing by DashboardController#index as HTML
+Redirected to http://localhost:3000..//
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms | Allocations: 360)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:17 +0300
+Processing by DashboardController#index as HTML
+Redirected to http://localhost:3000../
+Completed 302 Found in 4ms (ActiveRecord: 0.0ms | Allocations: 1063)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:21 +0300
+Processing by DashboardController#index as HTML
+Redirected to http://localhost:3000../
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms | Allocations: 368)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:25:42 +0300
+Processing by DashboardController#index as HTML
+Completed 500 Internal Server Error in 123ms (ActiveRecord: 0.0ms | Allocations: 92452)
+
+
+  
+NameError (undefined local variable or method `welcome_url' for #<DashboardController:0x00007fffc9ffa408>):
+  
+app/controllers/dashboard_controller.rb:6:in `index'
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:26:26 +0300
+Processing by DashboardController#index as HTML
+Redirected to https://booksharewme.herokuapp.com/
+Completed 302 Found in 3ms (ActiveRecord: 0.0ms | Allocations: 1037)
+
+
+Started GET "/books/" for ::1 at 2020-10-24 00:26:32 +0300
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:26:32 +0300
+Processing by DashboardController#index as HTML
+Redirected to https://booksharewme.herokuapp.com/
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms | Allocations: 353)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:27:17 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  Rendered welcome/index.html.erb within layouts/application (Duration: 15.3ms | Allocations: 5027)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 48ms (Views: 36.4ms | ActiveRecord: 6.2ms | Allocations: 13107)
+
+
+Started GET "/d/users/sign_in" for ::1 at 2020-10-24 00:27:21 +0300
+Processing by Devise::SessionsController#new as HTML
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 0.9ms | Allocations: 525)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 4.7ms | Allocations: 1933)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 44ms (Views: 32.0ms | ActiveRecord: 3.4ms | Allocations: 12922)
+
+
+Started POST "/d/users/sign_in" for ::1 at 2020-10-24 00:27:24 +0300
+Processing by Devise::SessionsController#create as HTML
+  Parameters: {"authenticity_token"=>"kWwWAZk34HkJ0u7j9iRT4vZvaU10RztEEHPNMwvi3URcBXv76qx54qaAQem6QTC/DtRL0IZZHPWcVlRj2l/16Q==", "user"=>{"email"=>"ickabadayi@gmail.com", "password"=>"[FILTERED]", "remember_me"=>"0"}, "commit"=>"Log in"}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["email", "ickabadayi@gmail.com"], ["LIMIT", 1]]
+Redirected to http://localhost:3000/dashboard
+Completed 302 Found in 254ms (ActiveRecord: 0.7ms | Allocations: 3926)
+
+
+Started GET "/dashboard" for ::1 at 2020-10-24 00:27:24 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 193.1ms | Allocations: 140727)
+Completed 500 Internal Server Error in 207ms (ActiveRecord: 0.9ms | Allocations: 143135)
+
+
+  
+ActionView::Template::Error (undefined local variable or method `welcome_path' for #<#<Class:0x00007fffca083cd0>:0x00007fffca080ad0>):
+    21:     </tr>
+    22:   <% end %>
+    23: </table>
+    24: <%= link_to 'New book', new_book_path %> | <%= link_to 'New book', welcome_path %>
+  
+app/views/dashboard/index.html.erb:24
+Started GET "/dashboard" for ::1 at 2020-10-24 00:27:34 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 220.0ms | Allocations: 140053)
+Completed 500 Internal Server Error in 227ms (ActiveRecord: 1.0ms | Allocations: 142221)
+
+
+  
+ActionView::Template::Error (undefined local variable or method `index_path' for #<#<Class:0x00007fffca644890>:0x00007fffca6408f8>
+Did you mean?  video_path):
+    21:     </tr>
+    22:   <% end %>
+    23: </table>
+    24: <%= link_to 'New book', new_book_path %> | <%= link_to 'New book', index_path %>
+  
+app/views/dashboard/index.html.erb:24
+Started GET "/dashboard" for ::1 at 2020-10-24 00:28:16 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 218.5ms | Allocations: 140030)
+Completed 500 Internal Server Error in 226ms (ActiveRecord: 0.8ms | Allocations: 142197)
+
+
+  
+ActionView::Template::Error (undefined local variable or method `index_welcome_path' for #<#<Class:0x00007f390d2867f0>:0x00007f390d284e78>):
+    21:     </tr>
+    22:   <% end %>
+    23: </table>
+    24: <%= link_to 'New book', new_book_path %> | <%= link_to 'New book', index_welcome_path %>
+  
+app/views/dashboard/index.html.erb:24
+Started GET "/dashboard" for ::1 at 2020-10-24 00:28:35 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 211.7ms | Allocations: 140026)
+Completed 500 Internal Server Error in 219ms (ActiveRecord: 0.9ms | Allocations: 142193)
+
+
+  
+ActionView::Template::Error (undefined local variable or method `welcome_index_path' for #<#<Class:0x00007fffc8dd1678>:0x00007fffc8db5b30>):
+    21:     </tr>
+    22:   <% end %>
+    23: </table>
+    24: <%= link_to 'New book', new_book_path %> | <%= link_to 'Homepage', welcome_index_path %>
+  
+app/views/dashboard/index.html.erb:24
+Started GET "/dashboard" for ::1 at 2020-10-24 00:28:58 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 23.4ms | Allocations: 1422)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 58ms (Views: 53.2ms | ActiveRecord: 0.9ms | Allocations: 8122)
+
+
+Started GET "/welcome/" for ::1 at 2020-10-24 00:28:59 +0300
+  
+ActionController::RoutingError (No route matches [GET] "/welcome"):
+  
+actionpack (6.0.3.4) lib/action_dispatch/middleware/debug_exceptions.rb:36:in `call'
+web-console (4.0.4) lib/web_console/middleware.rb:132:in `call_app'
+web-console (4.0.4) lib/web_console/middleware.rb:28:in `block in call'
+web-console (4.0.4) lib/web_console/middleware.rb:17:in `catch'
+web-console (4.0.4) lib/web_console/middleware.rb:17:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/show_exceptions.rb:33:in `call'
+railties (6.0.3.4) lib/rails/rack/logger.rb:37:in `call_app'
+railties (6.0.3.4) lib/rails/rack/logger.rb:26:in `block in call'
+activesupport (6.0.3.4) lib/active_support/tagged_logging.rb:80:in `block in tagged'
+activesupport (6.0.3.4) lib/active_support/tagged_logging.rb:28:in `tagged'
+activesupport (6.0.3.4) lib/active_support/tagged_logging.rb:80:in `tagged'
+railties (6.0.3.4) lib/rails/rack/logger.rb:26:in `call'
+sprockets-rails (3.2.2) lib/sprockets/rails/quiet_assets.rb:13:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/remote_ip.rb:81:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/request_id.rb:27:in `call'
+rack (2.2.3) lib/rack/method_override.rb:24:in `call'
+rack (2.2.3) lib/rack/runtime.rb:22:in `call'
+activesupport (6.0.3.4) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/static.rb:126:in `call'
+rack (2.2.3) lib/rack/sendfile.rb:110:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/host_authorization.rb:82:in `call'
+webpacker (4.3.0) lib/webpacker/dev_server_proxy.rb:23:in `perform_request'
+rack-proxy (0.6.5) lib/rack/proxy.rb:57:in `call'
+railties (6.0.3.4) lib/rails/engine.rb:527:in `call'
+puma (4.3.6) lib/puma/configuration.rb:228:in `call'
+puma (4.3.6) lib/puma/server.rb:713:in `handle_request'
+puma (4.3.6) lib/puma/server.rb:472:in `process_client'
+puma (4.3.6) lib/puma/server.rb:328:in `block in run'
+puma (4.3.6) lib/puma/thread_pool.rb:134:in `block in spawn_thread'
+Started GET "/dashboard" for ::1 at 2020-10-24 00:29:01 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 4.0ms | Allocations: 1159)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 28ms (Views: 23.9ms | ActiveRecord: 0.8ms | Allocations: 6691)
+
+
+Started GET "/welcome/" for ::1 at 2020-10-24 00:29:09 +0300
+  
+ActionController::RoutingError (No route matches [GET] "/welcome"):
+  
+actionpack (6.0.3.4) lib/action_dispatch/middleware/debug_exceptions.rb:36:in `call'
+web-console (4.0.4) lib/web_console/middleware.rb:132:in `call_app'
+web-console (4.0.4) lib/web_console/middleware.rb:28:in `block in call'
+web-console (4.0.4) lib/web_console/middleware.rb:17:in `catch'
+web-console (4.0.4) lib/web_console/middleware.rb:17:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/show_exceptions.rb:33:in `call'
+railties (6.0.3.4) lib/rails/rack/logger.rb:37:in `call_app'
+railties (6.0.3.4) lib/rails/rack/logger.rb:26:in `block in call'
+activesupport (6.0.3.4) lib/active_support/tagged_logging.rb:80:in `block in tagged'
+activesupport (6.0.3.4) lib/active_support/tagged_logging.rb:28:in `tagged'
+activesupport (6.0.3.4) lib/active_support/tagged_logging.rb:80:in `tagged'
+railties (6.0.3.4) lib/rails/rack/logger.rb:26:in `call'
+sprockets-rails (3.2.2) lib/sprockets/rails/quiet_assets.rb:13:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/remote_ip.rb:81:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/request_id.rb:27:in `call'
+rack (2.2.3) lib/rack/method_override.rb:24:in `call'
+rack (2.2.3) lib/rack/runtime.rb:22:in `call'
+activesupport (6.0.3.4) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/static.rb:126:in `call'
+rack (2.2.3) lib/rack/sendfile.rb:110:in `call'
+actionpack (6.0.3.4) lib/action_dispatch/middleware/host_authorization.rb:82:in `call'
+webpacker (4.3.0) lib/webpacker/dev_server_proxy.rb:23:in `perform_request'
+rack-proxy (0.6.5) lib/rack/proxy.rb:57:in `call'
+railties (6.0.3.4) lib/rails/engine.rb:527:in `call'
+puma (4.3.6) lib/puma/configuration.rb:228:in `call'
+puma (4.3.6) lib/puma/server.rb:713:in `handle_request'
+puma (4.3.6) lib/puma/server.rb:472:in `process_client'
+puma (4.3.6) lib/puma/server.rb:328:in `block in run'
+puma (4.3.6) lib/puma/thread_pool.rb:134:in `block in spawn_thread'
+Started GET "/dashboard" for ::1 at 2020-10-24 00:29:10 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (2.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 25.9ms | Allocations: 1421)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 101ms (Views: 77.6ms | ActiveRecord: 2.6ms | Allocations: 8331)
+
+
+Started GET "/dashboard" for ::1 at 2020-10-24 00:29:11 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.3ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 3.0ms | Allocations: 1159)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 24ms (Views: 19.8ms | ActiveRecord: 0.8ms | Allocations: 6682)
+
+
+Started GET "/dashboard" for ::1 at 2020-10-24 00:29:32 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 19.9ms | Allocations: 1421)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 55ms (Views: 49.8ms | ActiveRecord: 0.8ms | Allocations: 8125)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:29:33 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 5.8ms | Allocations: 2036)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 23ms (Views: 20.5ms | ActiveRecord: 0.7ms | Allocations: 7384)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:29:56 +0300
+Processing by DashboardController#index as HTML
+Redirected to http://localhost:3000/
+Completed 302 Found in 3ms (ActiveRecord: 0.0ms | Allocations: 939)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:29:56 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  Rendered welcome/index.html.erb within layouts/application (Duration: 12.1ms | Allocations: 4773)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 33ms (Views: 24.3ms | ActiveRecord: 5.3ms | Allocations: 10915)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:30:33 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 16.0ms | Allocations: 6316)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 52ms (Views: 28.8ms | ActiveRecord: 8.8ms | Allocations: 19754)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:30:37 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 3.7ms | Allocations: 1159)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 23ms (Views: 18.2ms | ActiveRecord: 0.9ms | Allocations: 6688)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:30:38 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.3ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 10.7ms | Allocations: 2034)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 28ms (Views: 25.6ms | ActiveRecord: 0.7ms | Allocations: 7377)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:31:06 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 21.7ms | Allocations: 1431)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 52ms (Views: 47.1ms | ActiveRecord: 0.9ms | Allocations: 8130)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:31:08 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 6.1ms | Allocations: 2033)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 25ms (Views: 22.7ms | ActiveRecord: 0.7ms | Allocations: 7383)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:31:11 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 17.2ms | Allocations: 1781)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 41ms (Views: 39.2ms | ActiveRecord: 0.7ms | Allocations: 6460)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:31:12 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.2ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 2.6ms | Allocations: 1163)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 23ms (Views: 19.0ms | ActiveRecord: 0.7ms | Allocations: 6687)
+
+
+Started GET "/books/new" for ::1 at 2020-10-24 00:31:14 +0300
+Processing by BooksController#new as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering books/new.html.erb within layouts/application
+  Rendered books/_form.html.erb (Duration: 12.8ms | Allocations: 1673)
+  Rendered books/new.html.erb within layouts/application (Duration: 20.5ms | Allocations: 1998)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 50ms (Views: 45.6ms | ActiveRecord: 0.3ms | Allocations: 8795)
+
+
+Started GET "/users/" for ::1 at 2020-10-24 00:31:19 +0300
+Processing by UsersController#index as HTML
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering users/index.html.erb within layouts/application
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users"[0m
+  ↳ app/views/users/index.html.erb:3
+  Rendered users/index.html.erb within layouts/application (Duration: 11.2ms | Allocations: 897)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 40ms (Views: 28.2ms | ActiveRecord: 1.1ms | Allocations: 7752)
+
+
+Started GET "/users/" for ::1 at 2020-10-24 00:31:43 +0300
+Processing by UsersController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering users/index.html.erb within layouts/application
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users"[0m
+  ↳ app/views/users/index.html.erb:3
+  Rendered users/index.html.erb within layouts/application (Duration: 9.5ms | Allocations: 927)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 44ms (Views: 39.0ms | ActiveRecord: 1.0ms | Allocations: 8204)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:31:46 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 12.4ms | Allocations: 2033)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 32ms (Views: 29.3ms | ActiveRecord: 0.7ms | Allocations: 7374)
+
+
+Started GET "/users/1" for ::1 at 2020-10-24 00:31:49 +0300
+Processing by UsersController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/users_controller.rb:9:in `show'
+  Rendering users/show.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1 AND "books"."shareable" = $2[0m  [["user_id", 1], ["shareable", true]]
+  ↳ app/views/users/show.html.erb:13
+  Rendered users/show.html.erb within layouts/application (Duration: 13.4ms | Allocations: 1026)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 37ms (Views: 29.7ms | ActiveRecord: 1.3ms | Allocations: 8196)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:31:51 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 6.3ms | Allocations: 1788)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 24ms (Views: 21.8ms | ActiveRecord: 0.9ms | Allocations: 6477)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:32:27 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.3ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 8.8ms | Allocations: 1427)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 35ms (Views: 29.5ms | ActiveRecord: 0.8ms | Allocations: 8115)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:32:39 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 22.0ms | Allocations: 1430)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 56ms (Views: 45.8ms | ActiveRecord: 0.9ms | Allocations: 8135)
+
+
+Started GET "/users/" for ::1 at 2020-10-24 00:32:56 +0300
+Processing by UsersController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering users/index.html.erb within layouts/application
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users"[0m
+  ↳ app/views/users/index.html.erb:3
+  Rendered users/index.html.erb within layouts/application (Duration: 13.7ms | Allocations: 959)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 37ms (Views: 33.3ms | ActiveRecord: 1.0ms | Allocations: 8234)
+
+
+Started GET "/users/1" for ::1 at 2020-10-24 00:33:03 +0300
+Processing by UsersController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/users_controller.rb:9:in `show'
+  Rendering users/show.html.erb within layouts/application
+  [1m[36mBook Load (0.7ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1 AND "books"."shareable" = $2[0m  [["user_id", 1], ["shareable", true]]
+  ↳ app/views/users/show.html.erb:13
+  Rendered users/show.html.erb within layouts/application (Duration: 14.2ms | Allocations: 1047)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 45ms (Views: 36.3ms | ActiveRecord: 1.9ms | Allocations: 8033)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 00:33:11 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 1.1ms | Allocations: 428)
+  Rendered comments/_form.html.erb (Duration: 2.5ms | Allocations: 990)
+  Rendered books/show.html.erb within layouts/application (Duration: 28.5ms | Allocations: 10042)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 55ms (Views: 46.6ms | ActiveRecord: 4.9ms | Allocations: 16817)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:33:38 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 8.0ms | Allocations: 2033)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 35ms (Views: 31.4ms | ActiveRecord: 1.0ms | Allocations: 7384)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:33:40 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 4.7ms | Allocations: 1427)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 37ms (Views: 26.4ms | ActiveRecord: 0.8ms | Allocations: 7632)
+
+
+Started GET "/books/7" for ::1 at 2020-10-24 00:33:42 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"7"}
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.3ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 7]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 0.4ms | Allocations: 223)
+  Rendered comments/_form.html.erb (Duration: 1.5ms | Allocations: 789)
+  Rendered books/show.html.erb within layouts/application (Duration: 4.9ms | Allocations: 2047)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 28ms (Views: 23.8ms | ActiveRecord: 1.2ms | Allocations: 8172)
+
+
+Started GET "/books/" for ::1 at 2020-10-24 00:33:49 +0300
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:33:49 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 3.3ms | Allocations: 1156)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 23ms (Views: 19.5ms | ActiveRecord: 0.8ms | Allocations: 6681)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:33:50 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 5.0ms | Allocations: 1788)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 21ms (Views: 18.9ms | ActiveRecord: 0.9ms | Allocations: 6479)
+
+
+Started GET "/users/" for ::1 at 2020-10-24 00:33:55 +0300
+Processing by UsersController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering users/index.html.erb within layouts/application
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users"[0m
+  ↳ app/views/users/index.html.erb:3
+  Rendered users/index.html.erb within layouts/application (Duration: 3.0ms | Allocations: 803)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 23ms (Views: 18.2ms | ActiveRecord: 1.1ms | Allocations: 6916)
+
+
+Started GET "/users/1" for ::1 at 2020-10-24 00:33:57 +0300
+Processing by UsersController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/users_controller.rb:9:in `show'
+  Rendering users/show.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1 AND "books"."shareable" = $2[0m  [["user_id", 1], ["shareable", true]]
+  ↳ app/views/users/show.html.erb:13
+  Rendered users/show.html.erb within layouts/application (Duration: 2.9ms | Allocations: 805)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 26ms (Views: 19.1ms | ActiveRecord: 1.5ms | Allocations: 7665)
+
+
+Started GET "/dashboard/" for ::1 at 2020-10-24 00:34:00 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 3.0ms | Allocations: 1156)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 21ms (Views: 17.0ms | ActiveRecord: 0.7ms | Allocations: 6674)
+
+
+Started GET "/" for ::1 at 2020-10-24 00:34:02 +0300
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/welcome/index.html.erb:24
+  Rendered welcome/index.html.erb within layouts/application (Duration: 5.5ms | Allocations: 1781)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 23ms (Views: 20.8ms | ActiveRecord: 0.8ms | Allocations: 6470)
+
+

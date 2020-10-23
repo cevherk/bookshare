@@ -1,0 +1,24 @@
+<p>
+<strong>Title:</strong>
+<%= @book.title %>
+</p>
+
+<p>
+<strong>Author:</strong>
+<%= @book.author %>
+</p>
+
+<p>
+<strong>Page Count:</strong>
+<%= @book.page_count %>
+</p>
+
+<h2>Comments</h2>
+<%= render @book.comments %>
+
+
+<h2>Add a comment:</h2>
+<%= render 'comments/form' %>
+
+
+<%= link_to 'Back', books_path %>

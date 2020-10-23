@@ -1,0 +1,26 @@
+<h1>Hello, Rails!</h1>
+<h2 style="text-align:center">About Us:</h2>
+<p style="padding: 20px 50px 20px 20px">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).</p>
+</br>
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Page Count</th>
+    <th></th>
+  </tr>
+ 
+  <% @books.each do |book| %>
+    <tr>
+      <td><%= book.title %></td>
+      <td><%= book.author %></td>
+      <td><%= book.page_count %></td>
+      <td><%= link_to 'Show', book_path(book) %></td>
+    </tr>
+  <% end %>
+</table>
+</br>
+</br>
+<% if current_user %>
+ <%= link_to 'New book', new_book_path %> | <%= link_to 'See My Books', '/dashboard/' %>
+<% end %>
