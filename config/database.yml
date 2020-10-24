@@ -17,8 +17,8 @@
 default: &default
   adapter: postgresql
   encoding: unicode
-  username: postgres
-  password: 123456
+  username: zddzyilcvpsxax
+  password: c835cd407dc75966cd9b943b051289a0c3af3c0117fcdee701e036a915d61fe9
   host: localhost
   
   # For details on connection pooling, see Rails configuration guide

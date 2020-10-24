@@ -1394,3 +1394,229 @@ Processing by WelcomeController#index as HTML
 Completed 200 OK in 23ms (Views: 20.8ms | ActiveRecord: 0.8ms | Allocations: 6470)
 
 
+Started GET "/" for ::1 at 2020-10-24 09:53:45 +0300
+  [1m[35m (2.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by WelcomeController#index as HTML
+  Rendering welcome/index.html.erb within layouts/application
+  [1m[36mBook Load (2.9ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."shareable" = $1[0m  [["shareable", true]]
+  ↳ app/views/welcome/index.html.erb:13
+  Rendered welcome/index.html.erb within layouts/application (Duration: 149.7ms | Allocations: 6253)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 1028ms (Views: 718.2ms | ActiveRecord: 17.5ms | Allocations: 19094)
+
+
+Started GET "/books/6" for ::1 at 2020-10-24 09:53:48 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"6"}
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (5.2ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 6]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 44.8ms | Allocations: 659)
+  Rendered comments/_form.html.erb (Duration: 490.2ms | Allocations: 3779)
+  Rendered books/show.html.erb within layouts/application (Duration: 973.5ms | Allocations: 14238)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 1017ms (Views: 1000.4ms | ActiveRecord: 11.7ms | Allocations: 20766)
+
+
+Started GET "/d/users/sign_in" for ::1 at 2020-10-24 09:53:53 +0300
+Processing by Devise::SessionsController#new as HTML
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 103.3ms | Allocations: 596)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 259.0ms | Allocations: 3415)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 386ms (Views: 310.4ms | ActiveRecord: 3.7ms | Allocations: 15105)
+
+
+Started POST "/d/users/sign_in" for ::1 at 2020-10-24 09:53:57 +0300
+Processing by Devise::SessionsController#create as HTML
+  Parameters: {"authenticity_token"=>"mRBSBwrG/ztM9BEia82Fp0wJb3tBjur8KeWDXV02jtCh1eS9xd37UQSvFvkrbidfxG525ILiH9CeD+PLphTObA==", "user"=>{"email"=>"ickabadayi@gmail.com", "password"=>"[FILTERED]", "remember_me"=>"0"}, "commit"=>"Log in"}
+  [1m[36mUser Load (6.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["email", "ickabadayi@gmail.com"], ["LIMIT", 1]]
+Redirected to http://localhost:3000/dashboard
+Completed 302 Found in 817ms (ActiveRecord: 6.3ms | Allocations: 6788)
+
+
+Started GET "/dashboard" for ::1 at 2020-10-24 09:53:58 +0300
+Processing by DashboardController#index as HTML
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/dashboard_controller.rb:3:in `index'
+  Rendering dashboard/index.html.erb within layouts/application
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/views/dashboard/index.html.erb:12
+  Rendered dashboard/index.html.erb within layouts/application (Duration: 35.8ms | Allocations: 2613)
+[Webpacker] Everything's up-to-date. Nothing to do
+Completed 200 OK in 78ms (Views: 69.3ms | ActiveRecord: 1.3ms | Allocations: 9605)
+
+
+Started GET "/books/7" for ::1 at 2020-10-24 09:54:00 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"7"}
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 7]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [2 times] (Duration: 1.4ms | Allocations: 378)
+  Rendered comments/_form.html.erb (Duration: 3.1ms | Allocations: 986)
+  Rendered books/show.html.erb within layouts/application (Duration: 13.3ms | Allocations: 2873)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 59ms (Views: 52.3ms | ActiveRecord: 1.8ms | Allocations: 10166)
+
+
+Started POST "/books/7/comments" for ::1 at 2020-10-24 09:54:02 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"3859KFIdGlwmPvVdh86KL/Fukh2s+viiu6BJXbH2Xd0VEx+cwcre9gNQpoGIiy92bYkumCBGoq3VaETBbHnVfw==", "comment"=>{"title"=>"sad", "content"=>"sad"}, "commit"=>"Create Comment", "book_id"=>"7"}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.8ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+Completed 500 Internal Server Error in 35ms (ActiveRecord: 1.6ms | Allocations: 4928)
+
+
+  
+NoMethodError (undefined method `current_user' for #<Book:0x00007fe6d4034888>):
+  
+app/controllers/comments_controller.rb:6:in `create'
+Started POST "/books/7/comments" for ::1 at 2020-10-24 09:54:19 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"3859KFIdGlwmPvVdh86KL/Fukh2s+viiu6BJXbH2Xd0VEx+cwcre9gNQpoGIiy92bYkumCBGoq3VaETBbHnVfw==", "comment"=>{"title"=>"sad", "content"=>"sad"}, "commit"=>"Create Comment", "book_id"=>"7"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.8ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+Completed 500 Internal Server Error in 61ms (ActiveRecord: 10.7ms | Allocations: 15673)
+
+
+  
+NoMethodError (undefined method `current_user' for #<Book:0x00007fffe0b8ec90>):
+  
+app/controllers/comments_controller.rb:6:in `create'
+Started POST "/books/7/comments" for ::1 at 2020-10-24 09:56:18 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"3859KFIdGlwmPvVdh86KL/Fukh2s+viiu6BJXbH2Xd0VEx+cwcre9gNQpoGIiy92bYkumCBGoq3VaETBbHnVfw==", "comment"=>{"title"=>"sad", "content"=>"sad"}, "commit"=>"Create Comment", "book_id"=>"7"}
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+  [1m[35m (0.4ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[36mComment Create (1.7ms)[0m  [1m[32mINSERT INTO "comments" ("title", "content", "book_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["title", "sad"], ["content", "sad"], ["book_id", 7], ["created_at", "2020-10-24 06:56:18.314948"], ["updated_at", "2020-10-24 06:56:18.314948"]]
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[35m (2.7ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+Completed 500 Internal Server Error in 110ms (ActiveRecord: 23.7ms | Allocations: 23353)
+
+
+  
+NoMethodError (undefined method `user=' for #<Comment:0x00007fffdf56a7e8>
+Did you mean?  user_id=):
+  
+app/controllers/comments_controller.rb:7:in `create'
+Started POST "/books/7/comments" for ::1 at 2020-10-24 09:56:52 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"3859KFIdGlwmPvVdh86KL/Fukh2s+viiu6BJXbH2Xd0VEx+cwcre9gNQpoGIiy92bYkumCBGoq3VaETBbHnVfw==", "comment"=>{"title"=>"sad", "content"=>"sad"}, "commit"=>"Create Comment", "book_id"=>"7"}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+  [1m[35m (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[36mComment Create (0.6ms)[0m  [1m[32mINSERT INTO "comments" ("title", "content", "book_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["title", "sad"], ["content", "sad"], ["book_id", 7], ["created_at", "2020-10-24 06:56:53.038027"], ["updated_at", "2020-10-24 06:56:53.038027"]]
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[35m (0.8ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+Completed 500 Internal Server Error in 231ms (ActiveRecord: 20.9ms | Allocations: 68200)
+
+
+  
+NoMethodError (undefined method `username' for #<CommentsController:0x00007fe6e01e59a0>
+Did you mean?  user_path):
+  
+app/controllers/comments_controller.rb:7:in `create'
+Started POST "/books/7/comments" for ::1 at 2020-10-24 09:58:54 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"3859KFIdGlwmPvVdh86KL/Fukh2s+viiu6BJXbH2Xd0VEx+cwcre9gNQpoGIiy92bYkumCBGoq3VaETBbHnVfw==", "comment"=>{"title"=>"sad", "content"=>"sad"}, "commit"=>"Create Comment", "book_id"=>"7"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.6ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+  [1m[35m (0.4ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[36mComment Create (0.8ms)[0m  [1m[32mINSERT INTO "comments" ("title", "content", "book_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["title", "sad"], ["content", "sad"], ["book_id", 7], ["created_at", "2020-10-24 06:58:55.257256"], ["updated_at", "2020-10-24 06:58:55.257256"]]
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[35m (0.9ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+Completed 500 Internal Server Error in 318ms (ActiveRecord: 18.3ms | Allocations: 112963)
+
+
+  
+NameError (undefined local variable or method `user_id' for #<CommentsController:0x00007fe6e03e5a48>
+Did you mean?  user_session):
+  
+app/controllers/comments_controller.rb:7:in `create'
+Started POST "/books/7/comments" for ::1 at 2020-10-24 10:00:05 +0300
+  
+NoMethodError (undefined method `before_create' for CommentsController:Class
+Did you mean?  before_action):
+  
+app/controllers/comments_controller.rb:4:in `<class:CommentsController>'
+app/controllers/comments_controller.rb:1:in `<main>'
+Started POST "/books/7/comments" for ::1 at 2020-10-24 10:00:59 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"3859KFIdGlwmPvVdh86KL/Fukh2s+viiu6BJXbH2Xd0VEx+cwcre9gNQpoGIiy92bYkumCBGoq3VaETBbHnVfw==", "comment"=>{"title"=>"sad", "content"=>"sad"}, "commit"=>"Create Comment", "book_id"=>"7"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.7ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+Completed 500 Internal Server Error in 112ms (ActiveRecord: 19.7ms | Allocations: 21863)
+
+
+  
+NoMethodError (undefined method `email' for #<Comment:0x00007fffe030d530>):
+  
+app/models/comment.rb:7:in `create_username'
+app/controllers/comments_controller.rb:6:in `create'
+Started POST "/books/7/comments" for ::1 at 2020-10-24 10:01:52 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"3859KFIdGlwmPvVdh86KL/Fukh2s+viiu6BJXbH2Xd0VEx+cwcre9gNQpoGIiy92bYkumCBGoq3VaETBbHnVfw==", "comment"=>{"title"=>"sad", "content"=>"sad"}, "commit"=>"Create Comment", "book_id"=>"7"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.5ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+Completed 500 Internal Server Error in 164ms (ActiveRecord: 24.1ms | Allocations: 21843)
+
+
+  
+NoMethodError (undefined method `email' for #<Comment:0x00007fe6e01560e8>):
+  
+app/models/comment.rb:7:in `create_username'
+app/controllers/comments_controller.rb:6:in `create'
+Started POST "/books/7/comments" for ::1 at 2020-10-24 10:02:00 +0300
+Processing by CommentsController#create as HTML
+  Parameters: {"authenticity_token"=>"3859KFIdGlwmPvVdh86KL/Fukh2s+viiu6BJXbH2Xd0VEx+cwcre9gNQpoGIiy92bYkumCBGoq3VaETBbHnVfw==", "comment"=>{"title"=>"sad", "content"=>"sad"}, "commit"=>"Create Comment", "book_id"=>"7"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:5:in `create'
+  [1m[35m (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[36mComment Create (0.8ms)[0m  [1m[32mINSERT INTO "comments" ("title", "content", "book_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["title", "sad"], ["content", "sad"], ["book_id", 7], ["created_at", "2020-10-24 07:02:00.879346"], ["updated_at", "2020-10-24 07:02:00.879346"]]
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+  [1m[35m (0.7ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/comments_controller.rb:6:in `create'
+Redirected to http://localhost:3000/books/7
+Completed 302 Found in 87ms (ActiveRecord: 14.7ms | Allocations: 20950)
+
+
+Started GET "/books/7" for ::1 at 2020-10-24 10:02:00 +0300
+Processing by BooksController#show as HTML
+  Parameters: {"id"=>"7"}
+  [1m[36mBook Load (0.4ms)[0m  [1m[34mSELECT "books".* FROM "books" WHERE "books"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  ↳ app/controllers/books_controller.rb:13:in `show'
+  Rendering books/show.html.erb within layouts/application
+  [1m[36mComment Load (0.6ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."book_id" = $1[0m  [["book_id", 7]]
+  ↳ app/views/books/show.html.erb:17
+  Rendered collection of comments/_comment.html.erb [6 times] (Duration: 1.5ms | Allocations: 722)
+  Rendered comments/_form.html.erb (Duration: 2.5ms | Allocations: 807)
+  Rendered books/show.html.erb within layouts/application (Duration: 14.9ms | Allocations: 2822)
+[Webpacker] Everything's up-to-date. Nothing to do
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 ORDER BY "users"."id" ASC LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/application.html.erb:13
+Completed 200 OK in 46ms (Views: 40.9ms | ActiveRecord: 1.5ms | Allocations: 9221)
+
+
