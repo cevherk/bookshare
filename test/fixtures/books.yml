@@ -1,11 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  title: MyString
-  author: MyString
-  page_count: 1
+  title: The Pragmatic Programmer
+  author: Andrew Hunt
+  page_count: 352
+  shareable: true
+  user: one
 
 two:
-  title: MyString
-  author: MyString
-  page_count: 1
+  title: Clean Code
+  author: Robert C. Martin
+  page_count: 464
+  shareable: false
+  user: two

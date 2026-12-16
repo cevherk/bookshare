@@ -1,9 +1,9 @@
 class DashboardController < ApplicationController
   def index
-    if current_user
-     @books = current_user.books
+    if user_signed_in?
+      @books = current_user.books.order(created_at: :desc)
     else
-      redirect_to '/'
+      redirect_to root_path
     end
   end
 end

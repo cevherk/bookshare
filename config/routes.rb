@@ -1,20 +1,15 @@
 Rails.application.routes.draw do
-  
-  resources :dashboard
+  root "welcome#index"
 
-  get '/books', to: redirect('/dashboard/')
+  devise_for :users, path_prefix: "d"
 
-  get '/dashboard/' => "dashboard#index", :as => :user_root
+  get "/dashboard", to: "dashboard#index", as: :user_root
+  resources :dashboard, only: [:index]
 
-  match '/users',   to: 'users#index',   via: 'get'
-  match '/users/:id',     to: 'users#show',       via: 'get'
-  
-  devise_for :users, :path_prefix => 'd'
-  resources :users, :only =>[:show]
+  resources :users, only: [:index, :show]
 
+  get "/books", to: redirect("/dashboard")
   resources :books do
-    resources :comments
+    resources :comments, only: [:create, :destroy]
   end
-  
-  root 'welcome#index'
 end

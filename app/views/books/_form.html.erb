@@ -1,41 +1,38 @@
 <%= form_with model: @book, local: true do |form| %>
- 
-    <% if @book.errors.any? %>
-      <div id="error_explanation">
-        <h2>
-          <%= pluralize(@book.errors.count, "error") %> prohibited
-          this book from being saved:
-        </h2>
-        <ul>
-          <% @book.errors.full_messages.each do |msg| %>
-            <li><%= msg %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
-   
-    <p>
+  <% if @book.errors.any? %>
+    <div id="error_explanation">
+      <h2>
+        <%= pluralize(@book.errors.count, "error") %> prohibited this book from being saved:
+      </h2>
+      <ul>
+        <% @book.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
     <%= form.label :title %><br>
-    <%= form.text_field :title %>
-    </p>
- 
-    <p>
+    <%= form.text_field :title, required: true %>
+  </p>
+
+  <p>
     <%= form.label :author %><br>
-    <%= form.text_field :author %>
-    </p>
+    <%= form.text_field :author, required: true %>
+  </p>
 
-    <p>
+  <p>
     <%= form.label :page_count %><br>
-    <%= form.text_field :page_count %>
-    </p>
+    <%= form.number_field :page_count, min: 1, required: true %>
+  </p>
 
-    <p>
-    <%= form.label :shareable %> <br />
+  <p>
     <%= form.check_box :shareable %>
-    </p>
+    <%= form.label :shareable, "Share publicly" %>
+  </p>
 
-    <p>
-      <%= form.submit %>
-    </p>
-   
+  <p>
+    <%= form.submit class: "btn" %>
+  </p>
 <% end %>

@@ -1,12 +1,12 @@
 class UsersController < ApplicationController
   before_action :authenticate_user!
-  
+
   def index
-    @users = User.all
+    @users = User.order(:username)
   end
-  
+
   def show
-    @user = User.find_by_id(params[:id])
-    @books = @user.books.where(shareable: true)
+    @user = User.find(params[:id])
+    @books = @user.books.shareable.order(created_at: :desc)
   end
 end

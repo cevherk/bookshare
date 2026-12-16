@@ -1,7 +1,14 @@
 class Book < ApplicationRecord
-  has_many :comments, dependent: :destroy
-  validates :title, presence: true, length: { minimum: 5 }  
-  validates :author, :page_count, presence: true
-
   belongs_to :user
+  has_many :comments, dependent: :destroy
+
+  scope :shareable, -> { where(shareable: true) }
+
+  validates :title, presence: true
+  validates :author, presence: true
+  validates :page_count, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+
+  def visible_to?(viewer)
+    shareable? || (viewer.present? && viewer.id == user_id)
+  end
 end

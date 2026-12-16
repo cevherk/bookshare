@@ -1,24 +1,33 @@
-<p>
-<strong>Title:</strong>
-<%= @book.title %>
-</p>
+<h1><%= @book.title %></h1>
 
-<p>
-<strong>Author:</strong>
-<%= @book.author %>
-</p>
+<p><strong>Author:</strong> <%= @book.author %></p>
+<p><strong>Page Count:</strong> <%= @book.page_count || "-" %></p>
+<p><strong>Shared:</strong> <%= @book.shareable? ? "Yes" : "No" %></p>
+<% if @book.user.present? %>
+  <p><strong>Added by:</strong> <%= @book.user.username %></p>
+<% end %>
 
-<p>
-<strong>Page Count:</strong>
-<%= @book.page_count %>
-</p>
+<% if user_signed_in? && current_user == @book.user %>
+  <div class="actions">
+    <%= link_to "Edit", edit_book_path(@book), class: "btn btn-secondary" %>
+    <%= button_to "Destroy", book_path(@book), method: :delete, class: "btn btn-danger", form: { class: "inline-form", onsubmit: "return confirm('Are you sure?')" } %>
+  </div>
+<% end %>
 
 <h2>Comments</h2>
-<%= render @book.comments %>
+<% if @comments.any? %>
+  <%= render @comments %>
+<% else %>
+  <p>No comments yet.</p>
+<% end %>
 
+<h2>Add a comment</h2>
+<% if user_signed_in? %>
+  <%= render "comments/form" %>
+<% else %>
+  <p><%= link_to "Log in", new_user_session_path %> to leave a comment.</p>
+<% end %>
 
-<h2>Add a comment:</h2>
-<%= render 'comments/form' %>
-
-
-<%= link_to 'Back', books_path %>
+<div class="actions">
+  <%= link_to "Back", user_signed_in? ? dashboard_index_path : root_path %>
+</div>

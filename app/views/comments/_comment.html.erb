@@ -1,16 +1,13 @@
-<p>
-<strong>Title:</strong>
-<%= comment.title %>
-</p>
+<div class="comment-card">
+  <p>
+    <strong><%= comment.title %></strong>
+    <% if comment.user.present? %>
+      <span class="muted">by <%= comment.user.username %></span>
+    <% end %>
+  </p>
+  <p><%= comment.content %></p>
 
-<p>
-<strong>Comment:</strong>
-<%= comment.content %>
-</p>
-
-<!-- Comment Delete Option is here
-<p>
-  <%= link_to 'Destroy Comment', [comment.book, comment],
-               method: :delete,
-               data: { confirm: 'Are you sure?' } %>
-</p> -->
+  <% if user_signed_in? && (current_user.id == comment.user_id || current_user.id == comment.book.user_id) %>
+    <%= button_to "Delete Comment", book_comment_path(comment.book, comment), method: :delete, class: "btn btn-danger btn-sm", form: { class: "inline-form", onsubmit: "return confirm('Delete this comment?')" } %>
+  <% end %>
+</div>
